@@ -13,12 +13,19 @@ OUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR") or (
 )
 
 
+MAX_CHARS = 600
+
+
 def validate(text: str) -> None:
     """Raise ValueError unless text passes the 1-600 character gate."""
     if not text or not text.strip():
         raise ValueError("entry must not be empty or only white space")
-    if len(text) > 600:
-        raise ValueError("entry must be at most 600 characters")
+    if len(text) > MAX_CHARS:
+        raise ValueError(f"entry must be at most {MAX_CHARS} characters")
+    if text != text.strip():
+        raise ValueError("entry must not start or end with white space")
+    if any(ord(ch) < 32 and ch not in "\n\t" for ch in text):
+        raise ValueError("entry must not contain control characters")
     text.encode("utf-8")
 
 
